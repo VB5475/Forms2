@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bridge/Structure Survey Form - Superstructure</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .form-container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+      .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 3px solid #2c3e50;
+      }
+      .form-header h1 {
+        color: #2c3e50;
+        font-size: 24px;
+        margin: 0;
+        font-weight: bold;
+      }
+      .form-header h2 {
+        color: #34495e;
+        font-size: 18px;
+        margin: 10px 0 0 0;
+        font-weight: normal;
+      }
+      h3.section-title {
+        color: #2c3e50;
+        font-size: 20px;
+        margin: 30px 0 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #3498db;
+      }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; border: 1px solid #ddd; }
+      thead th { background: #f8f9fa; text-align: left; font-weight: bold; }
+      th, td { border: 1px solid #ddd; padding: 10px; }
+      td.label { font-weight: bold; width: 22%; }
+      input[type="text"], input[type="number"], input[type="date"], textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        border: 1px solid #bdc3c7;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+      td input { border: none; padding: 0; border-radius: 0; }
+      input[readonly] { background-color: #f8f9fa; }
+      tr.total-row td { background-color: #e8f4fd; font-weight: bold; }
+      .submit-btn { background: #3498db; color: #fff; padding: 12px 30px; border: 0; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+      .submit-btn:hover { background: #2980b9; }
+      .next-btn { background: #27ae60; color: #fff; padding: 12px 30px; border: 0; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 20px; margin-left: 10px; }
+      .next-btn:hover { background: #229954; }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="form-header">
+        <h1>PROFORMA FOR BRIDGE/STRUCTURE SURVEY AND INSPECTION</h1>
+        <h2>B. Survey And Condition Assessment</h2>
+      </div>
+
+      <form id="survey-assessment-form">
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <td class="label" style="background:#f8f9fa">Date of Survey &amp; Inspection</td>
+                <td>
+                  <div style="display:flex; gap: 20px; align-items: center">
+                    <div style="flex:1">
+                      <label style="display:block; margin-bottom:5px; font-weight:bold">From Date:</label>
+                      <input type="date" name="survey_from_date" />
+                    </div>
+                    <div style="flex:1">
+                      <label style="display:block; margin-bottom:5px; font-weight:bold">To Date:</label>
+                      <input type="date" name="survey_to_date" />
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="sections-container"></div>
+
+        <h3 class="section-title">8. Grand Total (Sum of 1 to 7)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Details of Repairing Work Carried out if any</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <label style="display:block; margin-bottom:5px; font-weight:bold">Explain in Detail:</label>
+                  <textarea name="repair_work_details" placeholder="Enter detailed explanation of repairing work carried out..." style="min-height: 100px; resize: vertical"></textarea>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button type="button" class="submit-btn" id="survey-assessment-save-btn">Submit Survey And Condition Assessment</button>
+        <button type="button" class="next-btn" id="survey-assessment-next-btn">Next</button>
+      </form>
+    </div>
+
+    <script>
+      const sections = [
+        {
+          title: '1. Superstructure',
+          totalId: 'totalAmount',
+          rows: [
+            { label: 'a) Cracks:<br/>(Length, width, location)', base: 'cracks' },
+            { label: 'b) Leaching:', base: 'leaching' },
+            { label: 'c) Honey Combing:', base: 'honeycombing' },
+            { label: 'd) Exposed Reinforcement:', base: 'exposed_reinforcement' },
+            { label: 'e) Leakage Patches & Watermarks:', base: 'leakage' },
+            { label: 'f) Spalling:', base: 'spalling' },
+            { label: 'g) Rust Marks:', base: 'rust_marks' },
+            { label: 'h) Shuttering Defects:', base: 'shuttering_defects' },
+            { label: 'i) Delamination:', base: 'delamination' },
+            { label: 'j) Any Other Specify<br/>(i.e. vegetation):', base: 'other' }
+          ]
+        },
+        {
+          title: '2. Miscellaneous Details',
+          totalId: 'expansionJointTotal',
+          rows: [
+            { label: 'a) Expansion Joint', base: 'expansion_joint' },
+            { label: 'b) Drainage Spout', base: 'drainage_spout' },
+            { label: 'c) Details of Utility passing through bridge', base: 'utility_details' }
+          ]
+        },
+        {
+          title: '3. Railing',
+          totalId: 'railingTotal',
+          rows: [ { label: 'a) RCC parapet/ pipe railing/ crash barrier', base: 'railing' } ]
+        },
+        {
+          title: '4. Substructure',
+          totalId: 'superstructureTotal',
+          rows: [
+            { label: 'a) Cracks :<br/>(Length, width, location)', base: 'superstructure_cracks' },
+            { label: 'b) Honey Combing :', base: 'superstructure_honeycombing' },
+            { label: 'c) Exposed Reinforcement :', base: 'superstructure_exposed_reinforcement' },
+            { label: 'd) Spalling :', base: 'superstructure_spalling' },
+            { label: 'e) Rust Marks :', base: 'superstructure_rust_marks' },
+            { label: 'f) Shuttering Defects :', base: 'superstructure_shuttering_defects' },
+            { label: 'g) Delamination :', base: 'superstructure_delamination' },
+            { label: 'h) Tilting If Any :', base: 'superstructure_tilting' },
+            { label: 'i) Any Other Specify (i.e. Vegetation/Scouring) :', base: 'superstructure_other' }
+          ]
+        },
+        {
+          title: '5. Foundation (Open foundation / pile/ well/ well cap etc.)',
+          totalId: 'foundationTotal',
+          rows: [
+            { label: 'a) Cracks :<br/>(Length, width, location)', base: 'foundation_cracks' },
+            { label: 'b) Leaching :', base: 'foundation_leaching' },
+            { label: 'c) Honey Combing :', base: 'foundation_honeycombing' },
+            { label: 'd) Exposed Reinforcement :', base: 'foundation_exposed_reinforcement' },
+            { label: 'e) Spalling :', base: 'foundation_spalling' },
+            { label: 'f) Rust Marks :', base: 'foundation_rust_marks' },
+            { label: 'g) Shuttering Defects :', base: 'foundation_shuttering_defects' },
+            { label: 'h) Delamination :', base: 'foundation_delamination' },
+            { label: 'i) Settlement :', base: 'foundation_settlement' },
+            { label: 'j) Tilting If Any :', base: 'foundation_tilting' },
+            { label: 'k) Scour Details for Each Foundation :', base: 'foundation_scour' },
+            { label: 'l) Any Other Specify :', base: 'foundation_other' },
+            { label: 'm) Design Scour Level:', base: 'foundation_design_scour_level', custom: 'designScour' }
+          ]
+        },
+        {
+          title: '6. Bearing',
+          totalId: 'bearingTotal',
+          rows: [
+            { label: 'a) Displacement :', base: 'bearing_displacement' },
+            { label: 'b) Distortion :', base: 'bearing_distortion' },
+            { label: 'c) Corrosion :', base: 'bearing_corrosion' }
+          ]
+        },
+        {
+          title: '7. Approaches & Other',
+          totalId: 'approachesTotal',
+          rows: [
+            { label: 'a) Settlement :', base: 'approaches_settlement' },
+            { label: 'b) Erosion of Slope :', base: 'approaches_erosion' }
+          ]
+        }
+      ];
+
+      const renderRow = (row) => {
+        if (row.custom === 'designScour') {
+          return `
+            <tr>
+              <td class="label">${row.label}</td>
+              <td colspan="6"><input type="text" name="${row.base}" placeholder="Enter Design Scour Level in meter" /></td>
+            </tr>
+          `;
+        }
+        const base = row.base;
+        return `
+          <tr>
+            <td class="label">${row.label}</td>
+            <td><input type="text" name="${base}_observation" placeholder="Enter observations" /></td>
+            <td><input type="text" name="${base}_recommendation" placeholder="Enter recommendation" /></td>
+            <td><input type="text" name="${base}_qty" placeholder="Enter QTY" /></td>
+            <td><input type="text" name="${base}_unit" placeholder="Unit" /></td>
+            <td><input type="number" step="0.01" name="${base}_rate" placeholder="Rate" /></td>
+            <td><input type="number" step="0.01" name="${base}_amount" placeholder="Amount" readonly /></td>
+          </tr>
+        `;
+      };
+
+      const renderSection = (section) => {
+        const header = `
+          <h3 class=\"section-title\">${section.title}</h3>
+          <div class=\"table-wrap\">
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Observation</th>
+                  <th>Recommendation</th>
+                  <th>Tentative QTY(For Repairs)</th>
+                  <th>Unit</th>
+                  <th>Rate</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+        const rows = section.rows.map(renderRow).join('');
+        const totalRow = `
+              <tr class=\"total-row\">
+                <td colspan=\"6\" style=\"text-align:right\">Total Amount:</td>
+                <td><input type=\"number\" step=\"0.01\" id=\"${section.totalId}\" name=\"${section.totalId}\" placeholder=\"Total\" readonly /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        `;
+        return header + rows + totalRow;
+      };
+
+      document.getElementById('sections-container').innerHTML = sections.map(renderSection).join('');
+
+      document.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Superstructure survey submitted successfully!');
+      });
+    </script>
+    <script src="./formHandler.js"></script>
+  </body>
+</html>
